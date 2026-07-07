@@ -1,0 +1,583 @@
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Colegio de Abogados de Catamarca</title>
+<link rel="icon" href="images/logoabog.png" type="image/png">
+<!-- WhatsApp / Open Graph Preview -->
+<meta property="og:title" content="Colegio de Abogados de Catamarca">
+<meta property="og:description" content="Sitio oficial del Colegio de Abogados de Catamarca. Novedades, resoluciones y servicios digitales para los matriculados.">
+<meta property="og:image" content="https://www.colegiodeabogadoscatamarca.com/images/logoabog.png">
+<meta property="og:url" content="https://www.colegiodeabogadoscatamarca.com">
+<meta property="og:type" content="website">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#00266B',
+              blue: '#003399',
+              lightGray: '#F3F4F6',
+              darkGray: '#4B5563',
+            }
+          },
+          fontFamily: {
+            sans: ['Arial', 'Helvetica', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-styles">
+    .custom-shadow {
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+    .hover-scale {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .hover-scale:hover {
+      transform: scale(1.02);
+      box-shadow: 0 10px 20px -6px rgba(0, 38, 107, 0.25);
+    }
+
+    /* ============================================
+       ANIMACIONES INSTITUCIONALES — Colegio de Abogados
+       Sobrias, suaves, con curvas de easing profesionales.
+       ============================================ */
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      animation: pageFadeIn 0.6s ease both;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* --- Revelado al hacer scroll --- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-fade {
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .reveal-fade.is-visible {
+      opacity: 1;
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-32px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-left.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(32px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-right.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.96);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-scale.is-visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Retrasos escalonados para grupos de tarjetas/elementos */
+    .stagger > * {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stagger.is-visible > *:nth-child(1) { transition-delay: 0.05s; }
+    .stagger.is-visible > *:nth-child(2) { transition-delay: 0.15s; }
+    .stagger.is-visible > *:nth-child(3) { transition-delay: 0.25s; }
+    .stagger.is-visible > *:nth-child(4) { transition-delay: 0.35s; }
+    .stagger.is-visible > *:nth-child(5) { transition-delay: 0.45s; }
+    .stagger.is-visible > *:nth-child(6) { transition-delay: 0.55s; }
+    .stagger.is-visible > * {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* --- Header --- */
+    #site-header {
+      transition: box-shadow 0.4s ease, padding 0.4s ease;
+    }
+    #site-header.is-scrolled {
+      box-shadow: 0 4px 16px -4px rgba(0, 38, 107, 0.18);
+    }
+    #site-header img {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #site-header img:hover {
+      transform: rotate(-4deg) scale(1.05);
+    }
+
+    /* --- Navegación --- */
+    #site-header nav a,
+    footer a {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    #site-header nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 2px;
+      background-color: #003399;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #site-header nav a:hover::after {
+      width: 100%;
+    }
+
+    /* --- Barra superior --- */
+    .bg-gray-600 a {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+      display: inline-block;
+    }
+    .bg-gray-600 a:hover {
+      transform: translateY(-2px);
+    }
+    .bg-gray-600 input[type="text"] {
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+    .bg-gray-600 input[type="text"]:focus {
+      width: 14rem;
+    }
+    .bg-gray-600 button {
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+    .bg-gray-600 button:hover {
+      transform: translateY(-50%) scale(1.15);
+    }
+
+    /* --- Imágenes con zoom sutil al pasar el mouse --- */
+    .img-zoom-wrap {
+      overflow: hidden;
+      display: block;
+    }
+    .img-zoom-wrap img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .img-zoom-wrap:hover img,
+    .group:hover .img-zoom-wrap img {
+      transform: scale(1.06);
+    }
+    .group img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+    }
+    .group:hover img {
+      transform: scale(1.06);
+      filter: brightness(0.97);
+    }
+
+    /* --- Tarjetas de overlay (títulos sobre imágenes) --- */
+    .group .absolute.bg-white {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+    .group:hover .absolute.bg-white {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px -6px rgba(0, 38, 107, 0.25);
+    }
+
+    /* --- Botones de servicios (accesos rápidos) --- */
+    a.bg-brand-blue {
+      transition: background-color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    a.bg-brand-blue:hover {
+      background-color: #00266B;
+      transform: translateY(-6px);
+      box-shadow: 0 14px 24px -10px rgba(0, 38, 107, 0.45);
+    }
+    a.bg-brand-blue i {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    a.bg-brand-blue:hover i {
+      transform: scale(1.15) translateY(-2px);
+    }
+
+    /* --- Autoridades (Consejo Directivo) --- */
+    section .flex.flex-wrap button {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background-color 0.35s ease;
+    }
+    section .flex.flex-wrap button:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 12px 20px -8px rgba(0, 0, 0, 0.3);
+    }
+
+    /* --- Enlaces "ver más" --- */
+    a.text-gray-500 {
+      transition: color 0.3s ease, letter-spacing 0.3s ease;
+    }
+    a.text-gray-500:hover {
+      color: #003399;
+      letter-spacing: 0.3px;
+    }
+
+    /* --- Redes sociales del footer --- */
+    footer .rounded-full {
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease;
+    }
+    footer .rounded-full:hover {
+      transform: translateY(-4px) scale(1.12);
+      background-color: #fb923c;
+    }
+
+    /* --- Noticias inferiores --- */
+    .grid.md\:grid-cols-3 > div {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+    .grid.md\:grid-cols-3 > div:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 26px -10px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Respeto a preferencias de accesibilidad */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-fade, .stagger > * {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-white text-gray-800 font-sans">
+<!-- BEGIN: Top Bar -->
+<div class="bg-gray-600 text-white py-1">
+<div class="container mx-auto px-4 flex justify-between items-center text-sm">
+<div class="hidden md:flex space-x-4">
+<span class="">JUS: $97,751.27</span>
+<span class="">|</span>
+<span class="">Consulta Escrita: $293.253,81</span>
+</div>
+<div class="flex items-center">
+<div class="flex space-x-3 mr-4">
+<a class="hover:text-gray-300" href="#"><i class="fa-brands fa-x-twitter"></i></a>
+<a class="hover:text-gray-300" href="#"><i class="fa-brands fa-instagram"></i></a>
+<a class="hover:text-gray-300" href="#"><i class="fa-brands fa-youtube"></i></a>
+<a class="hover:text-gray-300" href="#"><i class="fa-brands fa-linkedin"></i></a>
+</div>
+<div class="relative">
+<input class="bg-transparent border-b border-gray-400 text-white text-sm focus:outline-none focus:border-white px-2 py-1 w-48 placeholder-gray-300" placeholder="Buscar..." type="text">
+<button class="absolute right-0 top-1/2 transform -translate-y-1/2 text-gray-300 hover:text-white">
+<i class="fa-solid fa-search"></i>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- END: Top Bar -->
+<!-- BEGIN: Main Header & Nav (Sticky Bottom) -->
+<header class="bg-white py-4 border-b" id="site-header">
+<div class="container mx-auto px-4">
+<!-- Replicating the header layout from the bottom of the screenshot for consistency -->
+<div class="flex justify-between items-center">
+<div class="flex items-center space-x-2 reveal-left is-visible">
+<img alt="Logo" class="h-12 w-12 object-contain" src="images/logoabog.png">
+<div>
+<h1 class="text-brand-navy font-bold text-lg leading-tight">COLEGIO DE ABOGADOS</h1>
+<p class="text-xs text-gray-500 uppercase">DE CATAMARCA</p>
+</div>
+</div>
+<nav class="hidden md:flex space-x-6 text-sm font-semibold text-brand-navy uppercase reveal-right is-visible">
+<a class="hover:text-brand-blue" href="#">Autoridades</a>
+<a class="hover:text-brand-blue" href="#">Boletín</a>
+<a class="hover:text-brand-blue" href="#">Matriculados</a>
+<a class="hover:text-brand-blue" href="#">Portal Digital</a>
+<a class="hover:text-brand-blue" href="#">Contacto</a>
+</nav>
+</div>
+</div>
+</header>
+<!-- END: Main Header & Nav -->
+<!-- BEGIN: Top Banner Ad -->
+<div class="container mx-auto px-4 py-4 flex justify-center">
+
+</div>
+<!-- END: Top Banner Ad -->
+<main>
+<!-- BEGIN: Hero News Section -->
+<section class="container mx-auto px-4 py-6">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 stagger reveal">
+<!-- Main Article -->
+<div class="md:col-span-8 relative group overflow-hidden">
+<img alt="Vacaciones en tu Colegio" class="w-full h-[400px] object-cover" src="images/hero_justice_1783429930804.png">
+<div class="absolute bottom-0 left-0 bg-white p-6 w-11/12 max-w-2xl transform translate-y-4 shadow-lg">
+<h2 class="text-xl font-bold text-gray-800 mb-2">Colegio de Abogados de Catamarca</h2>
+<p class="text-gray-600 text-sm">Desde su nacimiento, el Colegio ha albergado a los más importantes abogados de nuestra ciudad quienes, unidos por el deseo de mejorar la profesión día a día, han participado y colaborado voluntariamente con su crecimiento y grandeza.</p>
+</div>
+</div>
+<!-- Side Articles -->
+<div class="md:col-span-4 flex flex-col gap-4">
+<!-- Side Article 1 -->
+<div class="relative h-[200px] group overflow-hidden">
+<img alt="Mediación" class="w-full h-full object-cover" src="images/mediation_lawyers_1783429955347.png">
+<div class="absolute bottom-0 left-0 bg-white bg-opacity-90 p-3 w-full">
+<h3 class="font-bold text-sm text-gray-800 leading-tight">Resolucion 053/2024: Comunicación institucional del Colegio de Abogados de Catamarca.</h3>
+</div>
+</div>
+<!-- Side Article 2 -->
+<div class="relative h-[190px]">
+<div class="grid grid-cols-2 gap-2 h-full">
+<div class="relative group overflow-hidden">
+<img alt="Senado" class="w-full h-full object-cover" src="images/senado_building_1783429983230.png">
+<div class="absolute bottom-0 left-0 bg-white bg-opacity-90 p-2 w-full">
+<h3 class="font-bold text-xs text-gray-800 leading-tight">Resolucion 072/2024: Actualizacion del boletin...</h3>
+</div>
+</div>
+<div class="relative group overflow-hidden">
+<img alt="Autoridades" class="w-full h-full object-cover" src="images/autoridades_lawyers_1783430210333.png">
+<div class="absolute bottom-0 left-0 bg-white bg-opacity-90 p-2 w-full">
+<h3 class="font-bold text-xs text-gray-800 leading-tight">Resolucion 051/2024: Nueva resolucion disponible...</h3>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="text-right mt-6 reveal-fade">
+<a class="text-gray-500 text-sm hover:underline" href="#">Ver todas las resoluciones</a>
+</div>
+</section>
+<!-- END: Hero News Section -->
+<!-- BEGIN: Ejercicio Profesional -->
+<section class="container mx-auto px-4 py-8">
+<div class="flex justify-between items-center border-b-2 border-gray-300 pb-2 mb-6 reveal">
+<h2 class="text-2xl font-bold uppercase text-gray-800">Servicios Digitales y Ejercicio Profesional</h2>
+
+</div>
+<div class="grid grid-cols-2 md:grid-cols-6 gap-2 mb-2 stagger reveal">
+<a class="bg-brand-blue text-white p-4 flex flex-col items-center justify-center text-center h-32 hover-scale" href="#">
+<i class="fa-solid fa-users text-4xl mb-2"></i>
+<span class="text-xs font-semibold">Padrón Profesional</span>
+</a>
+<a class="bg-brand-blue text-white p-4 flex flex-col items-center justify-center text-center h-32 hover-scale" href="#">
+<i class="fa-solid fa-laptop text-4xl mb-2"></i>
+<span class="text-xs font-semibold">Portal Digital</span>
+</a>
+<a class="bg-brand-blue text-white p-4 flex flex-col items-center justify-center text-center h-32 hover-scale" href="#">
+<i class="fa-solid fa-id-card text-4xl mb-2"></i>
+<span class="text-xs font-semibold">Matriculación CAC</span>
+</a>
+<a class="bg-brand-blue text-white p-4 flex flex-col items-center justify-center text-center h-32 hover-scale" href="#">
+<i class="fa-solid fa-file-signature text-4xl mb-2"></i>
+<span class="text-xs font-semibold">Registro de Propiedad</span>
+</a>
+<a class="bg-brand-blue text-white p-4 flex flex-col items-center justify-center text-center h-32 hover-scale" href="#">
+<i class="fa-solid fa-book-open text-4xl mb-2"></i>
+<span class="text-xs font-semibold">Biblioteca Legal</span>
+</a>
+<a class="bg-brand-blue text-white p-4 flex flex-col items-center justify-center text-center h-32 hover-scale" href="#">
+<i class="fa-solid fa-paper-plane text-4xl mb-2"></i>
+<span class="text-xs font-semibold">Pronto Despacho</span>
+</a>
+</div>
+<div class="mb-2 reveal-scale">
+<a class="bg-brand-blue text-white p-4 flex flex-col items-center justify-center text-center h-32 w-full hover-scale" href="#">
+<i class="fa-solid fa-scale-balanced text-4xl mb-2"></i>
+<span class="text-sm font-semibold">Ley Next - Convenios</span>
+</a>
+</div>
+</section>
+<!-- END: Ejercicio Profesional -->
+<!-- BEGIN: Nuestros Servicios -->
+<section class="bg-gray-100 py-8">
+<div class="container mx-auto px-4">
+<div class="flex justify-between items-center border-b-2 border-gray-300 pb-2 mb-6 reveal">
+<h2 class="text-2xl font-bold uppercase text-gray-800">Accesos y Servicios</h2>
+
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 stagger reveal">
+<!-- Service Card -->
+<div class="relative h-48 group hover-scale cursor-pointer">
+<img alt="Portal Digital" class="w-full h-full object-cover" src="images/portal_digital_law_1783430226800.png">
+<div class="absolute bottom-2 left-2 bg-white px-3 py-1">
+<span class="font-semibold text-sm">Portal Digital</span>
+</div>
+</div>
+<!-- Service Card -->
+<div class="relative h-48 group hover-scale cursor-pointer">
+<img alt="Leyes" class="w-full h-full object-cover" src="images/leyes_books_1783430244484.png">
+<div class="absolute bottom-2 left-2 bg-white px-3 py-1">
+<span class="font-semibold text-sm">Leyes</span>
+</div>
+</div>
+<!-- Service Card -->
+<div class="relative h-48 group hover-scale cursor-pointer">
+<img alt="Biblioteca" class="w-full h-full object-cover" src="images/biblioteca_law_1783430278771.png">
+<div class="absolute bottom-2 left-2 bg-white px-3 py-1">
+<span class="font-semibold text-sm">Biblioteca</span>
+</div>
+</div>
+<!-- Service Card -->
+<div class="relative h-48 group hover-scale cursor-pointer">
+<img alt="Pronto Despacho" class="w-full h-full object-cover" src="images/pronto_despacho_1783430295716.png">
+<div class="absolute bottom-2 left-2 bg-white px-3 py-1">
+<span class="font-semibold text-sm">Pronto Despacho</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Nuestros Servicios -->
+<!-- BEGIN: Capacitación Profesional -->
+<section class="bg-gray-200 py-8">
+<div class="container mx-auto px-4">
+<div class="flex justify-between items-center border-b-2 border-gray-400 pb-2 mb-6 reveal">
+<h2 class="text-2xl font-bold uppercase text-gray-800">Consejo Directivo - Autoridades</h2>
+
+</div>
+<div class="flex flex-wrap justify-center gap-4 stagger reveal">
+<button class="bg-teal-600 text-white font-semibold py-3 px-6 text-sm w-64 shadow hover:bg-teal-700">Rafael H. Santa Cruz<br>(Presidente)</button>
+<button class="bg-slate-500 text-white font-semibold py-3 px-6 text-sm w-64 shadow hover:bg-slate-600">Susana Ines Saadi<br>(Vicepresidenta)</button>
+<button class="bg-slate-500 text-white font-semibold py-3 px-6 text-sm w-64 shadow hover:bg-slate-600">Emmanuel H. Olmos<br>(Secretario)</button>
+</div>
+</div>
+</section>
+<!-- END: Capacitación Profesional -->
+<!-- BEGIN: Lower News Section -->
+<section class="container mx-auto px-4 py-8">
+<div class="text-right mb-4 reveal-fade">
+<a class="text-gray-500 text-sm hover:underline" href="#">Ver más boletines</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 stagger reveal">
+<div class="relative bg-gray-100 shadow">
+<img alt="Noticia 1" class="w-full h-48 object-cover" src="images/noticia_1_law_1783430314901.png">
+<div class="absolute bottom-0 left-0 bg-white p-3 w-11/12 shadow">
+<h3 class="font-bold text-sm">Resolucion 053/2024: Comunicacion institucional</h3>
+</div>
+</div>
+<div class="relative bg-gray-100 shadow">
+<img alt="Noticia 2" class="w-full h-48 object-cover" src="images/noticia_2_law_1783430995933.png">
+<div class="absolute bottom-0 left-0 bg-white p-3 w-11/12 shadow">
+<h3 class="font-bold text-sm">Resolucion 072/2024: Actualizacion del boletin con resoluciones de interes profesional.</h3>
+</div>
+</div>
+<div class="relative bg-gray-100 shadow">
+<img alt="Noticia 3" class="w-full h-48 object-cover" src="images/noticia_3_law_1783430331284.png">
+<div class="absolute bottom-0 right-0 bg-white p-3 w-11/12 shadow text-right">
+<h3 class="font-bold text-sm">Resolucion 051/2024: Nueva resolucion disponible</h3>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Lower News Section -->
+</main>
+<!-- BEGIN: Footer -->
+<footer class="bg-brand-navy text-white pt-10 pb-4">
+<div class="container mx-auto px-4">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 stagger reveal">
+<!-- Contact -->
+<div>
+<h4 class="text-lg font-bold mb-4">Contacto</h4>
+<p class="text-sm mb-1">Maipu 391</p>
+<p class="text-sm mb-1">San Fernando del Valle de Catamarca</p>
+<p class="text-sm mb-1">Tel: 0383 443-1235</p>
+<p class="text-sm">Email: coabca_cat@hotmail.com</p>
+<p class="text-sm mt-2">Lun a Vie: 8:00 a 16:00 hs</p>
+</div>
+<!-- Social -->
+<div>
+<h4 class="text-lg font-bold mb-4">Nuestras redes</h4>
+<div class="flex space-x-3">
+<a class="bg-orange-500 text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-orange-600" href="#"><i class="fa-brands fa-x-twitter"></i></a>
+<a class="bg-orange-500 text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-orange-600" href="#"><i class="fa-brands fa-instagram"></i></a>
+<a class="bg-orange-500 text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-orange-600" href="#"><i class="fa-brands fa-youtube"></i></a>
+<a class="bg-orange-500 text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-orange-600" href="#"><i class="fa-brands fa-linkedin"></i></a>
+</div>
+</div>
+<!-- Data Fiscal -->
+<div class="flex justify-end items-end gap-4">
+
+
+</div>
+</div>
+<div class="border-t border-gray-600 mt-6 pt-4 text-center text-xs text-gray-400 reveal-fade">
+<p class="">© 2026 Colegio de Abogados de Catamarca. Todos los derechos reservados.</p>
+</div>
+</div>
+</footer>
+<!-- END: Footer -->
+
+<!-- BEGIN: Animaciones institucionales -->
+<script>
+  (function () {
+    var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Efecto de sombra en el header al hacer scroll
+    var header = document.getElementById('site-header');
+    function updateHeaderShadow() {
+      if (!header) return;
+      if (window.scrollY > 12) {
+        header.classList.add('is-scrolled');
+      } else {
+        header.classList.remove('is-scrolled');
+      }
+    }
+    window.addEventListener('scroll', updateHeaderShadow, { passive: true });
+    updateHeaderShadow();
+
+    // Revelado progresivo de secciones al hacer scroll
+    var revealSelectors = '.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-fade, .stagger';
+    var revealEls = document.querySelectorAll(revealSelectors);
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      revealEls.forEach(function (el) {
+        el.classList.add('is-visible');
+      });
+      return;
+    }
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
+    );
+
+    revealEls.forEach(function (el) {
+      observer.observe(el);
+    });
+  })();
+</script>
+<!-- END: Animaciones institucionales -->
+
+</body></html>
